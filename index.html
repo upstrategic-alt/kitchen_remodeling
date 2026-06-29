@@ -8,428 +8,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --color-primary: #2F4538;
-    --color-secondary: #1C1812;
-    --color-accent: #C9A24B;
-    --color-text: #2A2622;
-    --color-bg: #FAF6EF;
-    --font-display: 'Fraunces', serif;
-    --font-body: 'Inter', sans-serif;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--font-body);
-    color: var(--color-text);
-    background: var(--color-bg);
-    line-height: 1.6;
-  }
-  img { display: block; max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
-  ul { list-style: none; }
-  section { position: relative; }
-
-  .container {
-    width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .eyebrow {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: 0.9rem;
-    display: block;
-  }
-
-  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; line-height: 1.1; }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 0.03em;
-    padding: 1rem 1.9rem;
-    border-radius: 4px;
-    transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
-    cursor: pointer;
-    border: 1px solid transparent;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn--primary { background: var(--color-accent); color: #1C1812; }
-  .btn--primary:hover { opacity: 0.92; }
-  .btn--outline { border: 1.5px solid rgba(255,255,255,0.5); color: #fff; }
-  .btn--outline:hover { background: rgba(255,255,255,0.1); }
-  .btn--dark { background: var(--color-secondary); color: #fff; }
-  .btn--dark:hover { opacity: 0.9; }
-
-  /* ── Nav ──────────────────────────────────────────── */
-  #site-nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.1rem 2rem;
-    background: transparent;
-    transition: background 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
-  }
-  #site-nav.is-scrolled {
-    background: rgba(28, 24, 18, 0.92);
-    padding: 0.8rem 2rem;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
-  }
-  .nav-logo {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.25rem;
-    color: #fff;
-    letter-spacing: 0.01em;
-  }
-  .nav-logo span { color: var(--color-accent); }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 2.2rem;
-  }
-  .nav-links a {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: rgba(255,255,255,0.85);
-    letter-spacing: 0.02em;
-  }
-  .nav-links a:hover { color: var(--color-accent); }
-  .nav-phone {
-    font-weight: 700;
-    color: #fff;
-  }
-  .nav-toggle { display: none; }
-
-  @media (max-width: 880px) {
-    .nav-links { display: none; }
-    #site-nav { padding: 1rem 1.25rem; }
-  }
-
-  /* ── Hero Scroll Animation ─────────────────────────────── */
-  #hero-wrapper { position: relative; }
-  #hero {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    background: #07140f;
-  }
-  #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-overlay { position: absolute; inset: 0; pointer-events: none; }
-
-  .scroll-indicator {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2.5rem;
-    pointer-events: none;
-    z-index: 10;
-  }
-  .scroll-copy { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
-  .scroll-kicker {
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
-    text-transform: uppercase; color: rgba(255,255,255,0.62);
-  }
-  .scroll-title {
-    display: flex; flex-direction: column; align-items: center;
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 800; line-height: 1.1; color: #fff;
-  }
-  .scroll-cue { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-  .scroll-line {
-    display: block; width: 1px; height: 40px;
-    background: rgba(255,255,255,0.45);
-    animation: scrollLineGrow 1.8s ease-in-out infinite;
-  }
-  .scroll-chevrons { display: flex; flex-direction: column; gap: 3px; }
-  .scroll-chevron {
-    width: 10px; height: 10px;
-    border-right: 1.5px solid rgba(255,255,255,0.55);
-    border-bottom: 1.5px solid rgba(255,255,255,0.55);
-    transform: rotate(45deg);
-    animation: chevronFade 1.8s ease-in-out infinite;
-  }
-  .scroll-chevron:nth-child(2) { animation-delay: 0.15s; }
-  .scroll-chevron:nth-child(3) { animation-delay: 0.30s; }
-  @keyframes scrollLineGrow { 0%,100% { opacity: 0.3; transform: scaleY(0.6); } 50% { opacity: 1; transform: scaleY(1); } }
-  @keyframes chevronFade { 0%,100% { opacity: 0.2; } 50% { opacity: 0.8; } }
-
-  .hero-content {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 2rem;
-    pointer-events: none; opacity: 0; z-index: 10;
-  }
-  .hero-content.is-visible { pointer-events: auto; }
-  .hero-label {
-    display: inline-block; font-size: 0.7rem; font-weight: 700;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--color-accent); margin-bottom: 1rem;
-  }
-  .hero-headline {
-    font-size: clamp(2.4rem, 6vw, 4.4rem);
-    line-height: 1.05; color: #fff; margin-bottom: 1.1rem;
-    max-width: 880px;
-  }
-  .hero-sub {
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    color: rgba(255,255,255,0.85); line-height: 1.6;
-    max-width: 560px; margin-bottom: 1.6rem;
-  }
-  .hero-trust {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem;
-    margin-top: 1.8rem; font-size: 0.8rem; color: rgba(255,255,255,0.65);
-    font-weight: 600; letter-spacing: 0.01em;
-  }
-  .hero-trust span { display: inline-flex; align-items: center; gap: 0.4rem; }
-  .hero-trust .dot { color: var(--color-accent); }
-
-  @media (max-width: 768px) {
-    #hero { height: 100svh; }
-    .scroll-title { font-size: clamp(1.6rem, 7vw, 2.5rem); }
-  }
-
-  /* ── Section shells ─────────────────────────────────── */
-  .section { padding: 6.5rem 0; }
-  .section--dark { background: var(--color-secondary); color: #f3efe8; }
-  .section--dark .section-title { color: #fff; }
-  .section-head { max-width: 620px; margin: 0 auto 3.5rem; text-align: center; }
-  .section-title {
-    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
-    color: var(--color-secondary);
-    margin-bottom: 1rem;
-  }
-  .section-sub { font-size: 1.05rem; color: rgba(42,38,34,0.7); }
-  .section--dark .section-sub { color: rgba(243,239,232,0.7); }
-
-  /* ── Services ────────────────────────────────────────── */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.75rem;
-  }
-  .service-card {
-    background: #fff;
-    border: 1px solid rgba(42,38,34,0.08);
-    border-radius: 8px;
-    padding: 2.2rem 1.9rem;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(28,24,18,0.08); }
-  .service-icon {
-    width: 52px; height: 52px;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(47,69,56,0.1);
-    border-radius: 8px;
-    margin-bottom: 1.3rem;
-  }
-  .service-icon svg { width: 26px; height: 26px; stroke: var(--color-primary); fill: none; stroke-width: 1.6; }
-  .service-card h3 { font-size: 1.2rem; color: var(--color-secondary); margin-bottom: 0.6rem; }
-  .service-card p { font-size: 0.92rem; color: rgba(42,38,34,0.68); }
-
-  @media (max-width: 900px) {
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 600px) {
-    .services-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ── Before/After Slider ───────────────────────────── */
-  .reveal-wrap {
-    position: relative;
-    max-width: 980px;
-    margin: 0 auto;
-    border-radius: 10px;
-    overflow: hidden;
-    aspect-ratio: 16/9;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
-  }
-  .reveal-wrap img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%; object-fit: cover;
-    user-select: none;
-  }
-  .reveal-after { clip-path: inset(0 0 0 var(--reveal, 50%)); }
-  .reveal-tag {
-    position: absolute; top: 1rem; z-index: 3;
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
-    text-transform: uppercase; color: #fff;
-    background: rgba(0,0,0,0.45); padding: 0.4rem 0.8rem; border-radius: 4px;
-  }
-  .reveal-tag--before { left: 1rem; }
-  .reveal-tag--after { right: 1rem; }
-  .reveal-handle {
-    position: absolute; top: 0; bottom: 0;
-    left: var(--reveal, 50%);
-    width: 3px; background: #fff;
-    transform: translateX(-1.5px);
-    z-index: 4; pointer-events: none;
-  }
-  .reveal-handle::after {
-    content: '⟷';
-    position: absolute; top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 44px; height: 44px;
-    background: #fff; color: var(--color-secondary);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-  }
-  .reveal-slider {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    margin: 0; opacity: 0; cursor: ew-resize; z-index: 5;
-    -webkit-appearance: none; appearance: none;
-  }
-  .reveal-caption {
-    text-align: center; margin-top: 1.6rem;
-    color: rgba(243,239,232,0.65); font-size: 0.9rem;
-  }
-
-  /* ── Process ─────────────────────────────────────────── */
-  .process-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.75rem;
-  }
-  .process-step { position: relative; padding-top: 0.5rem; }
-  .process-num {
-    font-family: var(--font-display);
-    font-size: 2.6rem; font-weight: 700;
-    color: rgba(47,69,56,0.16);
-    margin-bottom: 0.6rem;
-  }
-  .process-step h3 { font-size: 1.1rem; color: var(--color-secondary); margin-bottom: 0.5rem; }
-  .process-step p { font-size: 0.9rem; color: rgba(42,38,34,0.68); }
-
-  @media (max-width: 900px) {
-    .process-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 600px) {
-    .process-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ── Testimonials ─────────────────────────────────────── */
-  .testimonial-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.75rem;
-  }
-  .testimonial-card {
-    background: #fff;
-    border-radius: 8px;
-    padding: 2.2rem 2rem;
-    border: 1px solid rgba(42,38,34,0.08);
-  }
-  .stars { color: var(--color-accent); font-size: 1rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
-  .testimonial-card p.quote { font-size: 0.98rem; color: var(--color-text); margin-bottom: 1.3rem; }
-  .testimonial-name { font-weight: 700; font-size: 0.9rem; color: var(--color-secondary); }
-  .testimonial-loc { font-size: 0.8rem; color: rgba(42,38,34,0.55); }
-
-  @media (max-width: 900px) {
-    .testimonial-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ── CTA ─────────────────────────────────────────────── */
-  .cta-section {
-    background: var(--color-primary);
-    color: #fff;
-    padding: 5.5rem 0;
-  }
-  .cta-flex {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 3rem; flex-wrap: wrap;
-  }
-  .cta-flex h2 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 0.8rem; max-width: 480px; }
-  .cta-flex p { color: rgba(255,255,255,0.78); max-width: 440px; }
-  .cta-phone {
-    font-family: var(--font-display);
-    font-size: 1.7rem; font-weight: 700; color: var(--color-accent);
-  }
-  .cta-form {
-    background: #fff; border-radius: 10px; padding: 2rem;
-    width: 100%; max-width: 380px;
-    display: flex; flex-direction: column; gap: 0.9rem;
-  }
-  .cta-form input, .cta-form textarea {
-    font-family: var(--font-body);
-    border: 1.5px solid rgba(42,38,34,0.15);
-    border-radius: 5px; padding: 0.8rem 0.9rem; font-size: 0.92rem;
-    color: var(--color-text); width: 100%;
-  }
-  .cta-form input:focus, .cta-form textarea:focus { outline: none; border-color: var(--color-primary); }
-  .cta-form textarea { resize: vertical; min-height: 80px; }
-  .cta-form .btn { width: 100%; justify-content: center; }
-
-  @media (max-width: 880px) {
-    .cta-flex { flex-direction: column; align-items: stretch; text-align: left; }
-  }
-
-  /* ── Footer ──────────────────────────────────────────── */
-  footer {
-    background: var(--color-secondary);
-    color: rgba(243,239,232,0.6);
-    padding: 3.5rem 0 2rem;
-  }
-  .footer-grid {
-    display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
-    margin-bottom: 2.5rem;
-  }
-  .footer-brand .nav-logo { margin-bottom: 0.8rem; }
-  .footer-brand p { font-size: 0.85rem; max-width: 280px; }
-  .footer-col h4 {
-    font-family: var(--font-body); font-size: 0.78rem; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
-    margin-bottom: 1rem;
-  }
-  .footer-col ul { display: flex; flex-direction: column; gap: 0.6rem; }
-  .footer-col a { font-size: 0.88rem; }
-  .footer-col a:hover { color: var(--color-accent); }
-  .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.08);
-    padding-top: 1.6rem;
-    font-size: 0.78rem;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;
-  }
-</style>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
 <nav id="site-nav">
-  <a href="#hero" class="nav-logo">Hearthstone <span>Kitchen &amp; Design</span></a>
-  <div class="nav-links">
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#testimonials">Testimonials</a>
-    <a href="#contact" class="nav-phone">(303) 555-0142</a>
+  <a href="index.html" class="nav-logo">Hearthstone <span>Kitchen &amp; Design</span></a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="services.html">Services</a>
+    <a href="process.html">Process</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="contact.html" class="nav-phone">(303) 555-0142</a>
   </div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <div id="hero-wrapper">
   <section id="hero">
     <canvas id="hero-canvas"></canvas>
     <div class="hero-overlay"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
 
     <div class="scroll-indicator">
       <div class="scroll-copy">
@@ -453,7 +55,10 @@
       <span class="hero-label">Kitchen Remodeling · Denver, CO</span>
       <h1 class="hero-headline">Your Kitchen, Reimagined From the Studs Up</h1>
       <p class="hero-sub">Custom cabinetry, premium surfaces, and a design team that manages every detail — from first sketch to final walkthrough.</p>
-      <a href="#contact" class="btn btn--primary">Book Your Free Design Consult&nbsp;→</a>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn--primary">Book Your Free Design Consult&nbsp;→</a>
+        <a href="gallery.html" class="btn btn--outline">See Our Work</a>
+      </div>
       <div class="hero-trust">
         <span><span class="dot">●</span> 20+ years in Denver</span>
         <span><span class="dot">●</span> Licensed &amp; insured</span>
@@ -496,30 +101,9 @@
         <p>We open walls, relocate plumbing, and reroute electrical to unlock the space you actually need.</p>
       </div>
 
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 21h6M10 16h4l-1 5h-2l-1-5Z"/></svg>
-        </div>
-        <h3>Lighting &amp; Electrical</h3>
-        <p>Layered lighting plans — task, ambient, accent — that make every finish in the room shine.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-        </div>
-        <h3>Flooring &amp; Tile</h3>
-        <p>Heated floors, herringbone tile, and finishes built to hold up to daily, real-life cooking.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        </div>
-        <h3>Project Management</h3>
-        <p>One point of contact from permits to final punch list — weekly updates, no surprises.</p>
-      </div>
-
+    </div>
+    <div class="section-footer-link">
+      <a href="services.html">View All 6 Services →</a>
     </div>
   </div>
 </section>
@@ -541,6 +125,9 @@
       <input type="range" min="0" max="100" value="50" class="reveal-slider" id="reveal-slider" aria-label="Drag to compare before and after">
     </div>
     <p class="reveal-caption">Drag left and right to compare</p>
+    <div class="section-footer-link">
+      <a href="gallery.html">View Full Gallery →</a>
+    </div>
   </div>
 </section>
 
@@ -578,6 +165,9 @@
       </div>
 
     </div>
+    <div class="section-footer-link">
+      <a href="process.html">See Our Full Process &amp; FAQ →</a>
+    </div>
   </div>
 </section>
 
@@ -611,6 +201,9 @@
       </div>
 
     </div>
+    <div class="section-footer-link">
+      <a href="testimonials.html">Read More Reviews →</a>
+    </div>
   </div>
 </section>
 
@@ -622,13 +215,10 @@
         <p>Book a free, no-pressure design consult. We'll measure your space and give you a real scope and timeline — not a sales pitch.</p>
         <p style="margin-top:1.4rem;">Call us directly:</p>
         <a href="tel:13035550142" class="cta-phone">(303) 555-0142</a>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn--primary">Request My Free Consult →</a>
+        </div>
       </div>
-      <form class="cta-form" onsubmit="event.preventDefault(); this.reset(); alert('Thanks! We will be in touch within one business day.');">
-        <input type="text" name="name" placeholder="Full name" required>
-        <input type="tel" name="phone" placeholder="Phone number" required>
-        <textarea name="message" placeholder="Tell us about your kitchen project"></textarea>
-        <button type="submit" class="btn btn--dark">Request My Free Consult</button>
-      </form>
     </div>
   </div>
 </section>
@@ -637,16 +227,16 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="#hero" class="nav-logo">Hearthstone <span>Kitchen &amp; Design</span></a>
+        <a href="index.html" class="nav-logo">Hearthstone <span>Kitchen &amp; Design</span></a>
         <p>Custom kitchen remodeling for Denver-area homeowners. Licensed, insured, and built around your life.</p>
       </div>
       <div class="footer-col">
         <h4>Site</h4>
         <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="process.html">Process</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -654,7 +244,7 @@
         <ul>
           <li><a href="tel:13035550142">(303) 555-0142</a></li>
           <li><a href="mailto:hello@hearthstonekitchens.com">hello@hearthstonekitchens.com</a></li>
-          <li>Denver, CO</li>
+          <li><a href="contact.html">Denver, CO</a></li>
         </ul>
       </div>
     </div>
@@ -671,29 +261,13 @@
 <script>gsap.registerPlugin(ScrollTrigger);</script>
 
 <script src="assets/hero-frame-scroll.js"></script>
+<script src="assets/main.js"></script>
 <script>
   initFrameScrollHero({
     frameCount : 121,
     framePath  : function(i) {
       return 'assets/frames/frame_' + String(i).padStart(4, '0') + '.jpg';
     }
-  });
-
-  // Hero content becomes clickable once fully faded in
-  var heroContent = document.querySelector('.hero-content');
-  ScrollTrigger.create({
-    trigger: '#hero-wrapper',
-    start: 'top top',
-    end: '+=' + (window.innerHeight * 3),
-    onUpdate: function(self) {
-      heroContent.classList.toggle('is-visible', self.progress > 0.85);
-    }
-  });
-
-  // Nav background on scroll
-  var nav = document.getElementById('site-nav');
-  window.addEventListener('scroll', function() {
-    nav.classList.toggle('is-scrolled', window.scrollY > 40);
   });
 
   // Before/after slider
